@@ -7,8 +7,9 @@ st.set_page_config(page_title="Food Rescue Analytics",layout="wide")
 st.title("Food Rescue Logistics & Fair Allocation")
 st.caption("Synthetic-data portfolio demonstration | Not original capstone results")
 if not (root/"data/metrics.json").exists():
-    st.info("Run python run.py first.")
-    st.stop()
+    from run import main
+    with st.spinner("Generating synthetic demonstration data"):
+        main()
 m=json.loads((root/"data/metrics.json").read_text())
 a,b,c,d=st.columns(4)
 a.metric("Forecast MAE",f"{m['forecast_mae']:.1f}")
