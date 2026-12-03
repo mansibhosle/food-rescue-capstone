@@ -59,3 +59,17 @@ Source: Mansi Bhosle's AI/Data Engineer resume, provided by the project owner. T
 | Automated tests | 10 |
 
 The original project used synthetic data, an idempotent ETL pipeline, validation, quarantine, quality gates, Airflow, gradient-boosting forecasts, fairness-aware linear programming and Streamlit. Original benchmark inputs, hardware, timing logs and test outputs have not been supplied for verification.
+
+### Metric calculation guide
+
+| Metric | Calculation or interpretation |
+|---|---|
+| Approximate throughput | 13,900,000 / 103 ≈ 134,951 records/second, derived from rounded reported values |
+| Pantry fill rate | Allocated quantity / demand quantity × 100, for positive demand |
+| Worst-served pantry fill rate | Minimum pantry fill rate across the defined eligible pantry population |
+| Equity improvement | 69.7 − 0 = 69.7 percentage points |
+| Relative improvement from zero | Undefined; do not describe this as a 69.7% relative increase |
+
+The original timing boundary, row-count convention and demand denominator require confirmation from original benchmark logs. The current demo optimizes against forecast demand, not measured real-world fulfillment. Run python run.py and python -m unittest test_demo to produce and validate new synthetic outputs; inspect data/metrics.json, data/allocation.csv and assets/. The demo contains six tests, not the ten reported for the original project.
+
+**Evidence needed:** original input manifest, row counts at each ETL stage, elapsed time and hardware, baseline and optimized allocations, demand denominators and original test report.
