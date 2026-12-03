@@ -45,3 +45,17 @@ The allocation demonstration uses a single pooled food category and does not mod
 [![CI](https://github.com/mansibhosle/food-rescue-capstone/actions/workflows/demo.yml/badge.svg)](https://github.com/mansibhosle/food-rescue-capstone/actions/workflows/demo.yml)
 
 The Streamlit app initializes synthetic outputs on first launch. For a clean local run, use `python run.py` and `python -m unittest test_demo`. Generated outputs are demonstration results, not original project evidence.
+
+## Original academic project results (resume-reported)
+
+Source: Mansi Bhosle's AI/Data Engineer resume, provided by the project owner. These are historical claims from the original academic work, not measurements produced by the current GitHub demo. They have not been independently reproduced or verified.
+
+| Metric | Original resume-reported result |
+|---|---:|
+| Records processed | 13.9 million |
+| ETL runtime | 103 seconds |
+| Worst-served pantry fill rate, baseline | 0% |
+| Worst-served pantry fill rate, optimized | 69.7% |
+| Automated tests | 10 |
+
+The original project used synthetic data, an idempotent ETL pipeline, validation, quarantine, quality gates, Airflow, gradient-boosting forecasts, fairness-aware linear programming and Streamlit. Original benchmark inputs, hardware, timing logs and test outputs have not been supplied for verification.
