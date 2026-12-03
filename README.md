@@ -10,7 +10,7 @@ Food donations are variable, perishability limits usable supply, and scarce inve
 ## Architecture
 ```mermaid
 flowchart LR
- A[Synthetic donations and demand] --> B[Validation and quarantine]
+ A[Synthetic demand + simulated pooled supply] --> B[Validation and quarantine]
  B --> C[Curated weekly data]
  C --> D[Gradient boosting forecast]
  D --> E[Fair allocation LP]
@@ -27,7 +27,7 @@ streamlit run app.py
 ```
 
 ## Engineering design
-- Deterministic synthetic weekly demand and donation records.
+- Deterministic synthetic weekly demand records and simulated pooled supply.
 - Validation, duplicate handling, quarantine and quality gate.
 - Gradient boosting trained on earlier weeks and evaluated on held-out later weeks.
 - Linear programming maximizing the worst-served pantry's fraction of forecast demand, followed by maximizing total allocated volume at the optimal fairness level.
@@ -39,3 +39,9 @@ The pipeline writes forecasts, allocations, validation results, metrics and PNG 
 
 ## Limitations
 The allocation demonstration uses a single pooled food category and does not model actual transport routes, expiration dates, pantry capacities or nutritional requirements. It is not a deployed production system. The original source code and benchmarks have not been verified.
+
+
+## Verification and dashboard
+[![CI](https://github.com/mansibhosle/food-rescue-capstone/actions/workflows/demo.yml/badge.svg)](https://github.com/mansibhosle/food-rescue-capstone/actions/workflows/demo.yml)
+
+The Streamlit app initializes synthetic outputs on first launch. For a clean local run, use `python run.py` and `python -m unittest test_demo`. Generated outputs are demonstration results, not original project evidence.
